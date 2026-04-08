@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MateAventura </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =========================
+     PANTALLA DE CARGA
+========================= -->
+<div id="pantalla-carga">
+  <div class="loader-box">
+    <div class="loader-logo">🧠</div>
+    <h1>MateAventura </h1>
+    <p>Cargando diversión matemática...</p>
+
+    <div class="barra-carga">
+      <div id="progresoCarga"></div>
+    </div>
+  </div>
+</div>
+
+  <div class="contenedor">
+
+    <div id="pantalla-inicio" class="pantalla">
+  <div class="portada-decoracion">
+    <div class="circulo-deco deco1"></div>
+    <div class="circulo-deco deco2"></div>
+    <div class="circulo-deco deco3"></div>
+  </div>
+
+  <div class="encabezado">
+    <h1 class="titulo-principal">🎓 MateAventura </h1>
+    <p class="subtitulo">Juega, aprende y gana con la aventura en las matematicas</p>
+  </div>
+
+  <div class="avatar-grande">🧠</div>
+
+  <div class="inicio-box">
+    <input type="text" id="nombreJugador" placeholder="Escribe tu nombre">
+    <br><br>
+    <button class="btn-principal" onclick="entrarMenu()">🚀 Entrar</button>
+  </div>
+</div>
+
+    <!-- =========================
+         MENÚ PRINCIPAL
+    ========================== -->
+    <div id="pantalla-menu" class="pantalla oculto">
+      <h2>👋 Bienvenido, <span id="nombreMenu">Jugador</span></h2>
+
+      <div class="estadisticas">
+        <p>🏆 Récord: <span id="recordMenu">0</span></p>
+        <p>🥉 Bronce: <span id="medallasBronceTexto">0</span></p>
+        <p>🥈 Plata: <span id="medallasPlataTexto">0</span></p>
+        <p>🥇 Oro: <span id="medallasOroTexto">0</span></p>
+      </div>
+
+      <div class="menu-juegos">
+        <button onclick="irAJugar()">🎮 Jugar</button>
+        <button onclick="mostrarAprender()">📘 Aprender</button>
+        <button onclick="mostrarRecord()">🏆 Récord</button>
+        <button onclick="mostrarCreditos()">💡 Créditos</button>
+        <button onclick="entrarZonaDiversion()">🎉 Zona Diversión</button>
+      </div>
+    </div>
+
+    <div id="pantalla-aprender" class="pantalla oculto">
+  <h2>📘 Aprende en MateAventura</h2>
+  <p class="texto-aprender">
+    Aquí descubrirás y practicarás distintos temas matemáticos de forma divertida e interactiva.
+  </p>
+
+  <div class="aprende-grid">
+
+    <div class="aprende-card">
+      <h3>➕ Suma</h3>
+      <p>Aprenderás a juntar cantidades y resolver operaciones básicas de suma en diferentes niveles.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>➖ Resta</h3>
+      <p>Practicarás cómo quitar cantidades, comparar números y resolver ejercicios de resta paso a paso.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>✖️ Multiplicación</h3>
+      <p>Conocerás cómo multiplicar números de forma rápida y entenderás mejor las tablas de multiplicar.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>➗ División</h3>
+      <p>Aprenderás a repartir cantidades, resolver divisiones exactas y comprender su procedimiento.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>🍕 Fracciones</h3>
+      <p>Entenderás las partes de un entero, cómo representar fracciones y resolver ejercicios sencillos.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>🔣 Álgebra</h3>
+      <p>Descubrirás cómo trabajar con letras, incógnitas y expresiones matemáticas de forma simple.</p>
+    </div>
+
+  </div>
+
+  <br>
+  <button onclick="volverMenu()">⬅️ Volver</button>
+</div>
+
+    <div id="pantalla-record" class="pantalla oculto">
+  <h2>🏆 Récord de MateAventura</h2>
+  <p class="texto-record">
+    Aquí puedes ver tu progreso, tus logros y todo lo que has conseguido en el juego.
+  </p>
+
+  <div class="record-grid">
+
+    <div class="record-card">
+      <h3>👤 Jugador</h3>
+      <p id="recordNombreJugador">Jugador</p>
+    </div>
+
+    <div class="record-card">
+      <h3>🏆 Mejor puntuación</h3>
+      <p><span id="record">0</span> puntos</p>
+    </div>
+
+    <div class="record-card">
+      <h3>⭐ Estrellas obtenidas</h3>
+      <p><span id="recordEstrellas">0</span> estrellas</p>
+    </div>
+
+    <div class="record-card">
+      <h3>🥉 Medallas de bronce</h3>
+      <p><span id="recordBronce">0</span></p>
+    </div>
+
+    <div class="record-card">
+      <h3>🥈 Medallas de plata</h3>
+      <p><span id="recordPlata">0</span></p>
+    </div>
+
+    <div class="record-card">
+      <h3>🥇 Medallas de oro</h3>
+      <p><span id="recordOro">0</span></p>
+    </div>
+
+    <div class="record-card record-card-grande">
+      <h3>🎮 Minijuegos desbloqueados</h3>
+      <p id="recordMiniJuegos">Aún no has desbloqueado minijuegos.</p>
+    </div>
+
+  </div>
+
+  <br>
+  <button onclick="mostrarRecordActualizado()">🔄 Actualizar récord</button>
+  <button onclick="volverMenu()">⬅️ Volver</button>
+</div>
+    <div id="pantalla-creditos" class="pantalla oculto">
+  <h2>💡 Créditos de MateAventura</h2>
+  <p class="texto-creditos">
+    MateAventura es un juego educativo diseñado para fortalecer el aprendizaje de las matemáticas
+    de una manera divertida, interactiva y motivadora.
+  </p>
+
+  <div class="creditos-grid">
+
+    <div class="credito-card">
+      <h3>✨ Nombre del proyecto</h3>
+      <p><strong>MateAventura</strong></p>
+    </div>
+
+    <div class="credito-card">
+      <h3>🎯 Propósito</h3>
+      <p>Apoyar el aprendizaje y reforzamiento de habilidades matemáticas mediante el juego.</p>
+    </div>
+
+    <div class="credito-card">
+      <h3>📚 Temas que trabaja</h3>
+      <p>Suma, resta, multiplicación, división, fracciones, álgebra y resolución de problemas.</p>
+    </div>
+
+    <div class="credito-card">
+      <h3>🎮 Modalidad</h3>
+      <p>Aprendizaje interactivo con retos, preguntas, medallas y minijuegos educativos.</p>
+    </div>
+
+    <div class="credito-card credito-card-grande">
+      <h3>💙 Mensaje final</h3>
+      <p>
+        Este juego fue creado con la idea de demostrar que aprender matemáticas
+        también puede ser emocionante, entretenido y mágico.
+      </p>
+    </div>
+    <div class="credito-card">
+  <h3>👩‍💻 Creado por</h3>
+  <p>Judith Santos Hernandez</p>
+</div>
+
+  </div>
+
+  <div class="firma-creditos">
+    <p>🌟 Gracias por jugar <strong>MateAventura</strong></p>
+  </div>
+
+  <button onclick="volverMenu()">⬅️ Volver</button>
+</div>
+
+    <div id="pantalla-niveles" class="pantalla oculto">
+  <h2>📚 Selecciona tu nivel</h2>
+  <p class="texto-jugar">Elige el nivel que mejor se adapte a tus conocimientos matemáticos.</p>
+
+  <div class="opciones-grid-mejorado">
+
+    <div class="opcion-card" onclick="seleccionarNivel('primaria')">
+      <h3>🧒 Primaria</h3>
+      <p>Practica operaciones básicas como suma, resta, multiplicación y división.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarNivel('secundaria')">
+      <h3>👦 Secundaria</h3>
+      <p>Resuelve ejercicios con más razonamiento, operaciones combinadas y problemas.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarNivel('bachillerato')">
+      <h3>🧑 Bachillerato</h3>
+      <p>Trabaja temas más complejos como álgebra, fracciones y retos matemáticos.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarNivel('universidad')">
+      <h3>🎓 Universidad</h3>
+      <p>Enfrenta desafíos avanzados que requieren mayor análisis y pensamiento lógico.</p>
+    </div>
+
+  </div>
+
+  <br>
+  <button onclick="volverMenu()">⬅️ Volver</button>
+</div>
+
+    <div id="pantalla-modo" class="pantalla oculto">
+  <h2>⚙️ Selecciona el modo</h2>
+  <p class="texto-jugar">Escoge la forma en que deseas practicar.</p>
+
+  <div class="opciones-grid-mejorado">
+
+    <div class="opcion-card" onclick="seleccionarModo('operaciones')">
+      <h3>🧮 Operaciones</h3>
+      <p>Practica cálculos directos y mejora tu rapidez mental con ejercicios matemáticos.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarModo('problemas')">
+      <h3>📖 Problemas</h3>
+      <p>Resuelve situaciones matemáticas aplicadas y desarrolla tu razonamiento lógico.</p>
+    </div>
+
+  </div>
+
+  <br>
+  <button onclick="irAJugar()">⬅️ Volver</button>
+</div>
+    <div id="pantalla-temas" class="pantalla oculto">
+  <h2>🧠 Selecciona el tema</h2>
+  <p class="texto-jugar">Elige el tema matemático que deseas practicar.</p>
+
+  <div class="opciones-grid-mejorado">
+
+    <div class="opcion-card" onclick="seleccionarTema('suma')">
+      <h3>➕ Suma</h3>
+      <p>Aprende a combinar cantidades y resolver operaciones básicas de adición.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarTema('resta')">
+      <h3>➖ Resta</h3>
+      <p>Practica cómo quitar cantidades y resolver diferencias entre números.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarTema('multiplicacion')">
+      <h3>✖️ Multiplicación</h3>
+      <p>Fortalece tus tablas y mejora tu habilidad para multiplicar con rapidez.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarTema('division')">
+      <h3>➗ División</h3>
+      <p>Resuelve repartos y aprende a dividir cantidades correctamente.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarTema('fracciones')">
+      <h3>🍕 Fracciones</h3>
+      <p>Comprende las partes de un entero y practica operaciones con fracciones.</p>
+    </div>
+
+    <div class="opcion-card" onclick="seleccionarTema('algebra')">
+      <h3>🔣 Álgebra</h3>
+      
+    </div>
+
+  </div>
+
+  <br>
+  <button onclick="document.getElementById('pantalla-temas').classList.add('oculto'); document.getElementById('pantalla-modo').classList.remove('oculto');">⬅️ Volver</button>
+</div>
+
+    <!-- =========================
+         PANTALLA JUEGO
+    ========================== -->
+    <div id="pantalla-juego" class="pantalla oculto">
+      <h2 id="saludoJugador">¡Hola!</h2>
+
+      <div class="info-superior">
+        <div class="info-card">
+          <span id="puntos">0</span>
+          <small>Puntos</small>
+        </div>
+        <div class="info-card">
+          <span id="vidas">3</span>
+          <small>Vidas</small>
+        </div>
+        <div class="info-card">
+          <span id="estrellas">0</span>
+          <small>Estrellas</small>
+        </div>
+      </div>
+
+      <div class="info-superior">
+        <div class="info-card">
+          <span id="contador">1</span>
+          <small>Pregunta</small>
+        </div>
+        <div class="info-card">
+          <span id="tiempo">10</span>
+          <small>Tiempo</small>
+        </div>
+        <div class="info-card">
+          <span id="medalla">Ninguna</span>
+          <small>Medalla</small>
+        </div>
+      </div>
+
+      <div class="barra-progreso">
+        <div id="progreso"></div>
+      </div>
+
+      <div class="pregunta-box">
+        <h3 id="pregunta">Pregunta aquí...</h3>
+      </div>
+
+      <input type="number" id="respuesta" placeholder="Escribe tu respuesta">
+      <br><br>
+      <button onclick="verificarRespuesta()">✅ Responder</button>
+
+      <div id="efectoVisual"></div>
+      <p id="mensaje"></p>
+      <div id="explicacion" class="explicacion"></div>
+
+      <br>
+      <button onclick="volverMenu()">🏠 Salir al menú</button>
+    </div>
+
+    <div id="pantalla-final" class="pantalla oculto">
+  <div class="pantalla-final-pro">
+    <div class="trofeo-final">🏆</div>
+    <h2>🎉 Resultado Final</h2>
+    <p id="mensaje-final" class="mensaje-final"></p>
+    <p id="resultado-final" class="resultado-final-pro"></p>
+
+    <div class="final-estrellas">
+      <span>⭐</span>
+      <span>⭐</span>
+      <span>⭐</span>
+    </div>
+
+    <br>
+    <button class="btn-final" onclick="volverMenu()">🏠 Volver al menú</button>
+    <button class="btn-final" onclick="irAJugar()">🔁 Jugar otra vez</button>
+  </div>
+</div>
+
+    <!-- =========================
+         ZONA DIVERSIÓN
+    ========================== -->
+    <div id="pantalla-diversion" class="pantalla oculto">
+      <h2>🎉 Zona Diversión</h2>
+      <p>Desbloquea juegos con tus medallas:</p>
+
+      <div class="estadisticas">
+        <p>🟥 UNO: 3 medallas de bronce</p>
+        <p>🐍 Serpientes y Escaleras: 3 medallas de plata</p>
+        <p>⚫ Dominó: 3 medallas de oro</p>
+        <p>♟️ Ajedrez: 5 medallas de oro</p>
+      </div>
+
+      <div class="menu-juegos">
+        <button onclick="abrirMiniJuego('uno')">🟥 UNO</button>
+        <button onclick="abrirMiniJuego('serpientes')">🐍 Serpientes y Escaleras</button>
+        <button onclick="abrirMiniJuego('domino')">⚫ Dominó</button>
+        <button onclick="abrirMiniJuego('ajedrez')">♟️ Ajedrez</button>
+      </div>
+
+      <div id="miniJuegoContenido" class="mini-juego-box">
+        <p>Selecciona un juego para comenzar 🎮</p>
+      </div>
+
+      <button onclick="volverMenu()">⬅️ Volver al menú</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
